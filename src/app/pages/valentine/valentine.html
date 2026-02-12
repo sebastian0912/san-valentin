@@ -1,0 +1,101 @@
+<div class="page" [class.is-ready]="ready">
+    <div class="topbar">
+        <div class="brand">
+            <div class="brand__logo">L</div>
+            <div class="brand__name">
+                {{brandTitle}}<span class="brand__sub">{{brandSubtitle}}</span>
+            </div>
+        </div>
+        <div class="topbar__actions">
+            <button class="ghost" (click)="resetAcceptance()">Reiniciar</button>
+            <button class="ghost" (click)="openTrailer()">Ver Tráiler</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <header class="hero">
+        <div class="hero__bg" [style.--heroPoster]="'url(\'' + heroPoster + '\')'"></div>
+        <div class="hero__shade"></div>
+
+        <div class="hero__content">
+            <div class="container hero__grid">
+                <div class="hero__left">
+                    <div class="hero__badge">N.° 1 EN NUESTRO CORAZÓN</div>
+                    <h1 class="hero__title">Nuestra Historia de Amor</h1>
+                    <p class="hero__desc">
+                        Dos protagonistas, un guion improvisado y una temporada infinita.
+                        Desde el primer "hola" hasta este momento, cada capítulo ha sido mi favorito.
+                        ¿Listo para el siguiente episodio?
+                    </p>
+
+                    <div class="hero__cta">
+                        <button class="btn btn--primary" (click)="openTrailer()">
+                            ▶ Reproducir
+                        </button>
+                        <button class="btn btn--secondary" (click)="launchConfetti(false)">
+                            + Mi Lista
+                        </button>
+                    </div>
+
+                    <div class="hero__meta">
+                        <div class="pill">98% Coincidencia</div>
+                        <div class="pill">2026</div>
+                        <div class="pill">1 Temporada</div>
+                        <div class="pill">Romance</div>
+                    </div>
+
+                    <div class="accepted" *ngIf="accepted">
+                        <h3 class="accepted__title">¡Dijiste que SÍ! ❤️</h3>
+                        <p class="accepted__text">
+                            Ahora eres oficialmente mi San Valentín.
+                            No hay devoluciones. Te amo infinito.
+                        </p>
+                        <button class="link" (click)="openTrailer()">Ver nuestra historia otra vez</button>
+                    </div>
+                </div>
+
+                <div class="hero__right">
+                    <div class="mosaic" aria-hidden="true">
+                        <div class="mosaic__img" *ngFor="let p of heroMosaic"
+                            [style.background-image]="'url(\'' + p + '\')'"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="rows">
+        <app-netflix-row *ngFor="let row of rows" [title]="row.title" [items]="row.items"
+            (itemClick)="openInfo($event)">
+        </app-netflix-row>
+    </section>
+
+    <section class="final-cta">
+        <div class="final-cta__card">
+            <div class="final-cta__kicker">Especial</div>
+            <h2 class="final-cta__title">¿Quieres ser mi San Valentín? 💘</h2>
+            <p class="final-cta__text">Prometo un día bonito, con amor, risas y nosotros.</p>
+            <div class="final-cta__actions">
+                <button class="btn btn--primary" (click)="openTrailer()">Ver la Propuesta</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAILER OVERLAY -->
+    <app-trailer-overlay *ngIf="trailerOpen" [slides]="trailerSlides" (close)="closeTrailer()"
+        (accepted)="onTrailerAccepted($event)"></app-trailer-overlay>
+
+    <!-- INFO MODAL -->
+    <div class="info" *ngIf="selected" (click)="closeInfo()">
+        <div class="info__card" (click)="$event.stopPropagation()">
+            <div class="info__tags">
+                <span class="pill" *ngFor="let t of selected.tags">{{t}}</span>
+            </div>
+            <h3 class="info__title">{{selected.title}}</h3>
+            <p class="info__p">{{selected.description}}</p>
+            <div class="info__actions">
+                <button class="btn btn--secondary" (click)="closeInfo()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<h2 class="row-title">{{ title }}</h2>
+
+<div class="rail">
+    <div class="card" *ngFor="let item of items" (click)="onItemClick(item)" tabindex="0"
+        (keydown.enter)="onItemClick(item)">
+        <img [src]="item.imageUrl" [alt]="item.title" loading="lazy" />
+
+        <div class="card-overlay">
+            <span class="card-title">{{ item.title }}</span>
+        </div>
+    </div>
+</div>

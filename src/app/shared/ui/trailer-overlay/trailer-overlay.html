@@ -1,0 +1,30 @@
+<div class="overlay-container">
+    <div class="background-layer" *ngIf="currentSlide">
+        <img [src]="currentSlide.imageUrl" class="bg-image" alt="Background" />
+        <div class="vignette"></div>
+    </div>
+
+    <div class="content-layer">
+        <button class="close-btn" (click)="onClose()">Cerrar</button>
+
+        <div class="progress-bar">
+            <div class="progress-segment" *ngFor="let s of slides; let i = index"
+                [class.active]="i <= currentSlideIndex"></div>
+        </div>
+
+        <div class="slide-content" *ngIf="currentSlide">
+            <h1 class="slide-title animate-text">{{ currentSlide.line1 }}</h1>
+            <h2 class="slide-subtitle animate-text-delay" *ngIf="currentSlide.line2">{{ currentSlide.line2 }}</h2>
+
+            <div class="actions" *ngIf="currentSlide.mode === 'question'">
+                <button class="btn-primary" (click)="onAccept(false)">Sí</button>
+                <button class="btn-secondary" (click)="onAccept(true)">Obvio</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls" *ngIf="currentSlide?.mode !== 'question'">
+        <div class="left-touch" (click)="previousSlide()"></div>
+        <div class="right-touch" (click)="nextSlide()"></div>
+    </div>
+</div>
